@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../models/grocery.dart' show Grocery, GroceryCategory;
-import './grocery_list.dart';
 
 
 class NewItem extends StatefulWidget {
@@ -32,6 +31,15 @@ class _NewItemState extends State<NewItem> {
     // Initialize intputs with default settings
     _nameController.text = defautName;
     _quantityController.text = defaultQuantity.toString();
+  }
+  
+  bool isEatable(){
+      if(_selectedCategory == GroceryCategory.vegetables || _selectedCategory == GroceryCategory.fruit || _selectedCategory == GroceryCategory.meat || _selectedCategory == GroceryCategory.dairy || _selectedCategory == GroceryCategory.carbs || _selectedCategory == GroceryCategory.spices){
+        return true;
+      }
+      else{
+        return false;
+      }
   }
 
   @override
@@ -68,6 +76,7 @@ class _NewItemState extends State<NewItem> {
 
     Navigator.of(context).pop(newGrocery);
   }
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +91,7 @@ class _NewItemState extends State<NewItem> {
             children: [
               TextFormField(
                 controller: _nameController,
-                maxLength: 50,
+                maxLength: 60,
                 decoration: const InputDecoration(label: Text('Name')),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -137,14 +146,21 @@ class _NewItemState extends State<NewItem> {
                         if (value != null) {
                           setState(() {
                             _selectedCategory = value;
-                          });
+                          }
+                          );
                         }
+                      },
+                      validator: (value) {
+                        if (!isEatable()) {
+                          return "Please select a eatable category";
+                        }
+                        return null;
                       },
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 32),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
